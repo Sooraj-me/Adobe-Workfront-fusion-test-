@@ -1,0 +1,222 @@
+{
+    "name": "Github connection issue comment reply",
+    "flow": [
+        {
+            "id": 1,
+            "module": "github:TriggerNewIssue",
+            "version": 3,
+            "parameters": {
+                "account": 220578,
+                "maxResults": "10",
+                "watch": "onlyNew",
+                "filter": "all",
+                "state": "open",
+                "labels": [],
+                "source": "myRepos",
+                "repository": "Sooraj-me/Adobe-Workfront-fusion-test-"
+            },
+            "mapper": {},
+            "metadata": {
+                "designer": {
+                    "x": -122,
+                    "y": -17
+                },
+                "restore": {
+                    "account": {
+                        "label": "Sooraj's Github Connection (Sooraj-me)"
+                    },
+                    "watch": {
+                        "label": "Only new issues "
+                    },
+                    "filter": {
+                        "label": "All issues"
+                    },
+                    "state": {
+                        "label": "Only open issues "
+                    },
+                    "labels": {
+                        "items": []
+                    },
+                    "source": {
+                        "label": "Only one repository "
+                    },
+                    "repository": {
+                        "label": "Sooraj-me/Adobe-Workfront-fusion-test-"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "account",
+                        "label": "Connection",
+                        "type": "account",
+                        "required": true,
+                        "mappable": false
+                    },
+                    {
+                        "name": "maxResults",
+                        "label": "Maximum number of returned issues",
+                        "type": "uinteger",
+                        "required": true,
+                        "mappable": false
+                    },
+                    {
+                        "name": "watch",
+                        "label": "Watch",
+                        "type": "select",
+                        "required": true,
+                        "mappable": false,
+                        "validate": {
+                            "enum": [
+                                "onlyNew",
+                                "allChanges"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "filter",
+                        "label": "Filter",
+                        "type": "select",
+                        "required": true,
+                        "mappable": false,
+                        "validate": {
+                            "enum": [
+                                "all",
+                                "assigned",
+                                "created",
+                                "mentioned",
+                                "subscribed"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "state",
+                        "label": "State",
+                        "type": "select",
+                        "required": true,
+                        "mappable": false,
+                        "validate": {
+                            "enum": [
+                                "open",
+                                "closed"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "labels",
+                        "label": "Labels",
+                        "type": "array",
+                        "labels": {
+                            "add": "Add a tag",
+                            "edit": "Edit a tag"
+                        },
+                        "spec": {
+                            "name": " ",
+                            "type": "text",
+                            "label": "Tag"
+                        },
+                        "mappable": false
+                    },
+                    {
+                        "name": "source",
+                        "label": "I want to watch",
+                        "type": "select",
+                        "required": true,
+                        "mappable": false,
+                        "validate": {
+                            "enum": [
+                                "all",
+                                "myRepos"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "repository",
+                        "label": "Repository",
+                        "type": "select",
+                        "required": true,
+                        "mappable": false
+                    }
+                ]
+            }
+        },
+        {
+            "id": 3,
+            "module": "github:ActionCreateComment",
+            "version": 3,
+            "parameters": {
+                "account": 220578
+            },
+            "mapper": {
+                "number": "{{1.number}}",
+                "body": "Thank you for creating an issue!\n\nfrom fusion",
+                "repository": "Sooraj-me/Adobe-Workfront-fusion-test-"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 178,
+                    "y": -17
+                },
+                "restore": {
+                    "account": {
+                        "label": "Sooraj's Github Connection (Sooraj-me)"
+                    },
+                    "repository": {
+                        "mode": "chose",
+                        "label": "Sooraj-me/Adobe-Workfront-fusion-test-"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "account",
+                        "label": "Connection",
+                        "type": "account",
+                        "required": true,
+                        "mappable": false
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "number",
+                        "label": "Number",
+                        "type": "text",
+                        "required": true,
+                        "mappable": false
+                    },
+                    {
+                        "name": "body",
+                        "label": "Body",
+                        "type": "text",
+                        "multiline": true,
+                        "required": true,
+                        "mappable": false
+                    },
+                    {
+                        "name": "repository",
+                        "label": "Repository",
+                        "type": "select",
+                        "required": true,
+                        "mappable": false
+                    }
+                ]
+            }
+        }
+    ],
+    "metadata": {
+        "instant": false,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false
+        },
+        "designer": {
+            "orphans": []
+        },
+        "zone": "app.workfrontfusion.com"
+    }
+}
